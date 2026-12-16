@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CeDe · TV setup</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><img src="tv.png" alt="" width="42"> CeDe</header>
+<h1>Where should links open?</h1>
+<p>Keep your TV and computer on the same trusted network. Enable network or wireless debugging on the TV. Only approve computers you trust.</p>
+<section id="current" hidden>
+<strong>Sending to</strong><p id="summary"></p>
+<button id="test">Open example.org</button> <button class="light" id="forget">Forget TV</button>
+</section>
+<section>
+<h2>01 &nbsp; Find your TV</h2>
+<div id="nearby"></div>
+<button class="light" id="refresh">Find nearby devices</button>
+<details><summary>My TV needs a pairing code</summary>
+<p>In Wireless debugging, choose Pair device with pairing code. Enter the pairing address here. After pairing, use the connection address on the previous screen.</p>
+<label>Pairing IP and port<input id="pairAddress" placeholder="192.168.1.20:37123"></label>
+<label>Six-digit code<input id="code" type="password" autocomplete="off" maxlength="6" inputmode="numeric"></label>
+<button id="pair">Pair device</button>
+</details>
+<label>TV address<input id="address" placeholder="192.168.1.20 or 192.168.1.20:5555" spellcheck="false"></label>
+<p>Check Settings → Network on your TV for its IP address. Wireless debugging shows a separate connection port. Classic ADB defaults to 5555.</p>
+<button id="connect">Connect and find browsers</button>
+</section>
+<section id="choose" hidden>
+<h2>02 &nbsp; Choose a browser</h2>
+<p id="model"></p>
+<label>Open links with<select id="apps"></select></label>
+<button id="save">Save destination</button>
+</section>
+<p role="status" id="notice"></p>
+<footer>Click CeDe on a webpage or right-click a link to send it. Only the URL travels to the TV. Right-click the toolbar icon to change destinations.</footer>
+</main>
+<script src="setup.js"></script>
+</html>
