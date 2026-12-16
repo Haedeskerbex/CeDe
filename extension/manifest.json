@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CeDe",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtWdehylhn8qkDaWEhH+/MHeLbsTv6sv9ibwud4meaZ2xNojygnD5nMwU+17qZee0hZ81winbBwjtPG7QOfeUSGJOpBLv+IZaIF45kf1ARGpElKKv4iHypCgecr+Ac0rqHhyNAqmyt0DNbyza7OvAhbc7ZVWv3HDqSgBpYsa94G0YJqQcCgF3nRwx8G6F8mJdNDjUy3x43Y5kxxwmztdDIg1rOX9fxFsTv1u4ocXCRlaAs0ujkKjCxznudx3FKeoFks2BuCtv8JXipEaqW2kAKBzgluCfR2kQmS1ua1sOdV10tj47lqEoqbs2HVTNjgG/R7t74rVoUxvZKaDnSIKBIwIDAQAB",
   "description": "Open pages and links in your preferred Android TV browser.",
   "permissions": [
