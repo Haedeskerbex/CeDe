@@ -47,6 +47,10 @@ func TestSend(t *testing.T) {
 	run := func(_ string, args ...string) string {
 		cmd := args[len(args)-1]
 		switch {
+		case cmd == "getprop ro.product.manufacturer":
+			return "Maker"
+		case cmd == "getprop ro.build.version.release":
+			return "11"
 		case cmd == "get-state":
 			return "device"
 		case strings.HasPrefix(cmd, "settings"):
@@ -60,7 +64,11 @@ func TestSend(t *testing.T) {
 		return ""
 	}
 	r := request{Op: "inspect", TV: "10.0.0.2", App: "com.example.browser", URL: "https://example.org/a'b?x=1&y=$(echo)#ok"}
-	fp := handle(r, run)["fingerprint"].(string)
+	info := handle(r, run)
+	if info["manufacturer"] != "Maker" || info["android"] != "11" {
+		t.Fatal(info)
+	}
+	fp := info["fingerprint"].(string)
 	r.Op = "send"
 	if handle(r, run)["error"] == nil || launch != "" {
 		t.Fatal("address reuse")

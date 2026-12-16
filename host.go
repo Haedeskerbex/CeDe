@@ -137,7 +137,12 @@ func handle(r request, run runner) result {
 			names = append(names, name)
 		}
 		slices.Sort(names)
-		return result{"tv": tv, "model": shell("getprop ro.product.model"), "fingerprint": fp, "apps": names}
+		return result{
+			"tv": tv, "model": shell("getprop ro.product.model"),
+			"manufacturer": shell("getprop ro.product.manufacturer"),
+			"android":      shell("getprop ro.build.version.release"),
+			"fingerprint":  fp, "apps": names,
+		}
 	}
 	if fp != r.Fingerprint {
 		return failure("Device changed. Reconnect in CeDe settings.")
