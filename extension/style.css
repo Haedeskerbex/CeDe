@@ -10,6 +10,7 @@
 
 * { box-sizing: border-box }
 body {
+  font: inherit;
   margin: 0;
   display: grid;
   grid-template-columns: minmax(280px, 32%) 1fr;
@@ -92,7 +93,7 @@ button:disabled { opacity: .65; cursor: progress }
 .link:hover, summary:hover { text-decoration: underline; text-underline-offset: 4px }
 .outline, .device { background: transparent; border-color: var(--rule); color: var(--green) }
 .outline:hover, .device:hover, #apps label:hover { background: #edf5f2 }
-:focus-visible { outline: 3px solid #289c96; outline-offset: 3px }
+:focus-visible:not(h1) { outline: 3px solid #289c96; outline-offset: 3px }
 #nearby { margin: 6px 0 18px; color: var(--muted); font-size: 15px }
 .device { width: 100%; text-align: left; margin-bottom: 6px; padding: 13px 16px; font-variant-numeric: tabular-nums }
 .device::after { content: "Select"; float: right; font-weight: 450 }

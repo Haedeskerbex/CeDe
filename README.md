@@ -29,12 +29,16 @@ Tested with Brave on Linux and a Sony BRAVIA running Android TV. Other desktop b
 
 ## 2. Connect your TV
 
+These steps describe the current main branch. In the v0.2.0 download, the same controls appear on one page. Use **Connect and find browsers** and **Save destination** there.
+
 Use a trusted home network. [Android debugging](https://developer.android.com/tools/adb) gives an authorized computer broad control of the TV. Approve only your computer, avoid public Wi-Fi and never forward debugging ports through the router.
 
 1. On the TV, open **Settings → System → About** (sometimes **Device Preferences → About**). If Developer options is hidden, select **Android TV OS build** or **Build** seven times. In **Developer options** look for Wireless debugging or Network debugging. The available settings vary by TV.
-2. If the TV offers **Pair device with pairing code**, open it. Expand **My TV needs a pairing code** in CeDe and enter the pairing IP, port and six digits. After pairing, return to the main Wireless debugging screen for the **connection port**, which can differ from the pairing port. Classic network ADB usually uses port 5555 and a confirmation on the TV instead.
-3. Select **Find nearby devices**. CeDe lists connected devices and local ADB advertisements. Confirm the address on your TV before selecting it. If nothing appears, retry after a few seconds or enter the IPv4 address under **Settings → Network**. For a custom port, enter an address like `192.168.1.20:37219`.
-4. Select **Connect and find browsers**. Approve any TV prompt and retry if necessary. Confirm the model, choose a trusted browser and **Save destination**. Select **Open example.org** to test it.
+2. If the TV offers **Pair device with pairing code**, open it. Expand **Pair with a six-digit code** in CeDe and enter the pairing IP, port and six digits. After pairing, return to the main Wireless debugging screen for the **connection port**, which can differ from the pairing port. Classic network ADB usually uses port 5555 and a confirmation on the TV instead.
+3. On **Connection**, wait for nearby devices or select **Search again**. CeDe lists connected devices and local ADB advertisements. Confirm the address on your TV before selecting it. If nothing appears, retry after a few seconds or enter the IPv4 address under **Settings → Network**. For a custom port, enter an address like `192.168.1.20:37219`.
+4. Select **Connect**. Approve your computer on the TV and retry if necessary.
+5. On **Browser**, confirm the model and address, select a trusted browser and click **Save browser**.
+6. **TV details** shows the connection status, address, port and selected browser. Updated helpers also report the manufacturer and Android version. Select **Open example.org** to test sending a page. Use **Change browser** to select a different app or **Connect another TV** to replace the destination. Your saved TV stays selected until you save a replacement.
 
 ## Using CeDe
 
