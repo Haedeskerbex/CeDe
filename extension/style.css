@@ -1,19 +1,153 @@
-body{margin:0;background:#f3f6f6;color:#12293a;font:16px/1.5 system-ui,sans-serif}
-main{max-width:590px;margin:5vh auto;padding:0 18px 40px}
-header{display:flex;align-items:center;gap:9px;font-size:26px;font-weight:800;letter-spacing:-1px}
-h1{font-size:clamp(25px,5vw,34px);letter-spacing:-1px;margin:22px 0 8px}
-h2{font-size:18px;margin:0 0 15px}
-p,footer{color:#48606c;margin:8px 0 16px;overflow-wrap:anywhere}
-section{background:white;border:1px solid #dce5e7;border-radius:18px;padding:24px;margin:18px 0}
-label{display:block;font-weight:600;margin:14px 0}
-input,select,button{font:inherit;border-radius:9px;padding:11px 15px}
-input,select{display:block;width:100%;box-sizing:border-box;border:1px solid #abbec4;margin-top:6px}
-button{cursor:pointer;border:none;background:#006c68;color:white;font-weight:600;margin:3px 4px 3px 0}
-.light{background:#e5f4f1;color:#00605c}
-button:hover{filter:brightness(.92)}
-button:disabled{opacity:.55;cursor:wait}
-details{margin:17px 0}
-summary{cursor:pointer;color:#006c68}
-footer,section p{font-size:14px}
-#notice:not(:empty){position:sticky;bottom:12px;background:#143442;color:white;border-radius:10px;padding:14px}
-#notice.error{background:#943633}
+:root {
+  --ink: #192d2b;
+  --muted: #536764;
+  --rule: #d6dfdc;
+  --green: #006b60;
+  font: 16px/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background: #fdfdfb;
+}
+
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 32%) 1fr;
+  min-height: 100vh;
+}
+aside {
+  padding: clamp(40px, 8vh, 90px) 4vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #edf2ee;
+  border-right: 1px solid var(--rule);
+}
+aside > * { width: min(100%, 238px) }
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+ol { list-style: none; padding: 0; margin: 80px 0; color: var(--muted) }
+li { display: flex; align-items: center; position: relative; gap: 15px }
+li + li { margin-top: 34px }
+li + li::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  bottom: 100%;
+  height: 34px;
+  border-left: 1px solid #b7c8c1;
+}
+li span {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #a4b8b1;
+  border-radius: 50%;
+  font-size: 14px;
+}
+[aria-current] { font-weight: 650; color: var(--green) }
+[aria-current] span { background: var(--green); color: white; border-color: var(--green) }
+.done span { border-color: var(--green); color: var(--green) }
+.diagram { margin-top: auto; color: #496960 }
+main {
+  width: min(78%, 540px);
+  margin: clamp(48px, 13vh, 145px) auto 54px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(32px, 3.3vw, 44px);
+  line-height: 1.15;
+  font-weight: 630;
+  letter-spacing: -.045em;
+  margin: 0 0 16px;
+  outline: none;
+}
+p { margin: 0 0 32px; color: var(--muted) }
+h2, label, legend { font-weight: 610; font-size: 16px; margin: 0 }
+.line, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px }
+.line { justify-content: space-between }
+.actions { margin-top: 28px }
+input, button { font: inherit }
+button {
+  border: 1px solid transparent;
+  padding: 11px 22px;
+  border-radius: 7px;
+  background: var(--green);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #004f48 }
+button:disabled { opacity: .65; cursor: progress }
+.link, .link:hover { padding: 7px 0; color: var(--green); background: transparent }
+.link:hover, summary:hover { text-decoration: underline; text-underline-offset: 4px }
+.outline, .device { background: transparent; border-color: var(--rule); color: var(--green) }
+.outline:hover, .device:hover, #apps label:hover { background: #edf5f2 }
+:focus-visible { outline: 3px solid #289c96; outline-offset: 3px }
+#nearby { margin: 6px 0 18px; color: var(--muted); font-size: 15px }
+.device { width: 100%; text-align: left; margin-bottom: 6px; padding: 13px 16px; font-variant-numeric: tabular-nums }
+.device::after { content: "Select"; float: right; font-weight: 450 }
+details { margin-bottom: 24px; border-block: 1px solid var(--rule); padding: 14px 0 }
+summary { cursor: pointer; color: var(--green); font-weight: 550; font-size: 15px }
+details p { font-size: 14px; margin: 14px 0 }
+label, small { display: block }
+input:not([type=radio]) {
+  display: block;
+  width: 100%;
+  font-weight: 400;
+  margin: 8px 0;
+  padding: 12px 14px;
+  border: 1px solid #9baca8;
+  border-radius: 6px;
+  color: var(--ink);
+  background: white;
+}
+small, .how, #notice { font-size: 14px; color: var(--muted); font-weight: 400 }
+fieldset, legend { padding: 0; border: none; min-width: 0; margin: 0 }
+#apps { margin: 12px 0 16px }
+#apps label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  margin: 0 0 10px;
+  cursor: pointer;
+}
+#apps label:has(:checked) { background: #eef7f3; border-color: var(--green) }
+input[type=radio] { accent-color: var(--green); width: 18px; height: 18px; flex: none }
+#state { color: var(--muted); font-size: 15px }
+#state::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; margin-right: 9px }
+#state.online, #notice { color: var(--green) }
+dl { display: grid; grid-template-columns: 39% 1fr; margin: 18px 0; border-top: 1px solid var(--rule) }
+dt, dd { margin: 0; border-bottom: 1px solid var(--rule); padding: 12px 0; font-size: 15px }
+dt { color: var(--muted) }
+dd { font-weight: 560; text-align: right; font-variant-numeric: tabular-nums }
+.how { margin: 24px 0 12px }
+#forget, #notice.error { color: #9b392e }
+#notice:not(:empty) { margin: 16px 0 0 }
+@media (max-width: 760px) {
+  body { display: block }
+  aside { padding: 20px 5%; border: none; border-bottom: 1px solid var(--rule) }
+  aside > *, main { width: min(100%, 540px) }
+  main { width: min(90%, 540px); margin-top: 36px }
+  .diagram, li + li::before { display: none }
+  ol { display: flex; justify-content: space-between; margin: 20px 0 0 }
+  li { font-size: 13px; gap: 5px }
+  li + li { margin: 0 }
+  li span { width: 22px; height: 22px; font-size: 12px }
+}
+@media (max-width: 390px) {
+  li { flex-direction: column }
+  .actions { gap: 8px 14px }
+}

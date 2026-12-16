@@ -1,39 +1,68 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CeDe · TV setup</title>
-<link rel="stylesheet" href="style.css">
-<main>
-<header><img src="tv.png" alt="" width="42"> CeDe</header>
-<h1>Where should links open?</h1>
-<p>Keep your TV and computer on the same trusted network. Enable network or wireless debugging on the TV. Only approve computers you trust.</p>
-<section id="current" hidden>
-<strong>Sending to</strong><p id="summary"></p>
-<button id="test">Open example.org</button> <button class="light" id="forget">Forget TV</button>
-</section>
-<section>
-<h2>01 &nbsp; Find your TV</h2>
-<div id="nearby"></div>
-<button class="light" id="refresh">Find nearby devices</button>
-<details><summary>My TV needs a pairing code</summary>
-<p>In Wireless debugging, choose Pair device with pairing code. Enter the pairing address here. After pairing, use the connection address on the previous screen.</p>
-<label>Pairing IP and port<input id="pairAddress" placeholder="192.168.1.20:37123"></label>
-<label>Six-digit code<input id="code" type="password" autocomplete="off" maxlength="6" inputmode="numeric"></label>
-<button id="pair">Pair device</button>
-</details>
-<label>TV address<input id="address" placeholder="192.168.1.20 or 192.168.1.20:5555" spellcheck="false"></label>
-<p>Check Settings → Network on your TV for its IP address. Wireless debugging shows a separate connection port. Classic ADB defaults to 5555.</p>
-<button id="connect">Connect and find browsers</button>
-</section>
-<section id="choose" hidden>
-<h2>02 &nbsp; Choose a browser</h2>
-<p id="model"></p>
-<label>Open links with<select id="apps"></select></label>
-<button id="save">Save destination</button>
-</section>
-<p role="status" id="notice"></p>
-<footer>Click CeDe on a webpage or right-click a link to send it. Only the URL travels to the TV. Right-click the toolbar icon to change destinations.</footer>
-</main>
-<script src="setup.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CeDe · TV setup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <header><img src="tv.png" alt="" width="36">CeDe</header>
+    <ol aria-label="Setup progress">
+      <li><span>1</span>Connection</li>
+      <li><span>2</span>Browser</li>
+      <li><span>3</span>TV details</li>
+    </ol>
+    <svg class="diagram" viewBox="0 0 260 134" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <rect x="117" y="8" width="136" height="84" rx="4"/>
+      <path d="M131 101l9-9m99 9-9-9M117 83h136"/>
+      <path d="M19 117V65q0-4 4-4h74q4 0 4 4v52M6 117h108l-6 8H12zM26 69h68v40H26z"/>
+      <path d="M60 48V34q0-12 12-12h31" stroke-dasharray="3 6"/>
+      <path d="M96 16l7 6-7 6"/>
+      <g stroke="#08796f"><path d="M158 46h50m-16-16 16 16-16 16" stroke-width="4"/><path d="M40 81h38m-38 8h26"/></g>
+    </svg>
+  </aside>
+  <main>
+    <section id="connection" hidden>
+      <h1 tabindex="-1">Connect your TV</h1>
+      <p>Use the same trusted network on both devices. Enable wireless or network debugging on your TV.</p>
+      <div class="line"><h2>Nearby devices</h2><button class="link" id="refresh">Search again</button></div>
+      <div id="nearby"></div>
+      <details id="pairing">
+        <summary>Pair with a six-digit code</summary>
+        <p>On your TV, open Wireless debugging → Pair device with pairing code. Use the address shown with the code.</p>
+        <form id="pairForm">
+          <label>Pairing IP and port<input id="pairAddress" placeholder="192.168.1.20:37123" required></label>
+          <label>Pairing code<input id="code" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required></label>
+          <button class="outline" id="pair">Pair device</button>
+        </form>
+      </details>
+      <form id="connectForm">
+        <label>TV address<input id="address" placeholder="192.168.1.20 or 192.168.1.20:5555" spellcheck="false" required aria-describedby="hint"></label>
+        <small id="hint">Find the IP in Settings → Network. For wireless debugging, include the connection port shown on the main debugging screen. Classic ADB uses 5555.</small>
+        <div class="actions"><button id="connect">Connect</button><button type="button" class="link" id="cancel" hidden>Cancel</button></div>
+      </form>
+    </section>
+    <section id="browser" hidden>
+      <h1 tabindex="-1">Choose a browser</h1>
+      <p id="model"></p>
+      <form id="browserForm">
+        <fieldset><legend>Open links with</legend><div id="apps"></div></fieldset>
+        <small>Choose an app you trust. It will receive the full address of each link you send.</small>
+        <div class="actions"><button id="save">Save browser</button><button type="button" class="link" id="back">Back</button></div>
+      </form>
+    </section>
+    <section id="details" hidden>
+      <h1 tabindex="-1" id="title">TV details</h1>
+      <div class="line"><span id="state"></span><button class="link" id="check">Check connection</button></div>
+      <dl id="info"></dl>
+      <div class="actions"><button id="test">Open example.org</button><button class="link" id="change">Change browser</button></div>
+      <p class="how">Click CeDe on a webpage or right-click a link to send it. Only the URL goes to your TV. Right-click the toolbar icon to return here.</p>
+      <div class="line"><button class="link" id="switch">Connect another TV</button><button class="link" id="forget">Forget TV</button></div>
+    </section>
+    <p role="status" id="notice"></p>
+  </main>
+  <script src="setup.js"></script>
+</body>
 </html>
