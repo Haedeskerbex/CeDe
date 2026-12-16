@@ -2,23 +2,30 @@
 
 Open a webpage on Android TV with a click from your desktop. Pick a TV browser once, then use the toolbar button, right-click a link, or press **Alt + Shift + D**. The TV loads the address independently. You can close the tab on your computer.
 
-**[Download CeDe v0.1.0](https://github.com/Haedeskerbex/CeDe/archive/refs/tags/v0.1.0.zip)** · [Report a problem](https://github.com/Haedeskerbex/CeDe/issues) · [MIT license](LICENSE)
-
-Tested with Brave on Linux and a Sony BRAVIA running Android TV. The installer also includes experimental support for Chrome, Edge, Chromium, Windows and macOS. Wireless pairing with a code needs testing on more devices. TVs must support network ADB and have a browser that accepts web links. No CeDe app is needed on the TV.
+**[Download CeDe v0.2.0](https://github.com/Haedeskerbex/CeDe/releases/tag/v0.2.0)** · [Report a problem](https://github.com/Haedeskerbex/CeDe/issues) · [MIT license](LICENSE)
 
 ## 1. Install on your computer
 
-1. Extract the ZIP. Install [Python 3.9 or newer](https://www.python.org/downloads/) and [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) if needed. For the easiest setup, extract the **platform-tools** folder beside **install.py**. Existing adb installations on PATH also work.
-2. In the extracted CeDe folder, run the installer for your system. Choose your desktop browser. No administrator privileges are needed.
-   
-   | Computer | Run |
-   | --- | --- |
-   | Linux or macOS | Open a terminal in the folder and run `sh Install.command` |
-   | Windows | Double-click **Install.cmd** with the Python launcher installed, or run `python install.py brave` in PowerShell |
-3. Open the extensions page shown by the installer, such as `brave://extensions`. Enable **Developer mode**, click **Load unpacked**, and select the **installed extension folder printed by the installer**. On Linux or macOS, paste the path using Ctrl+L or Cmd+Shift+G in the folder picker.
-4. Pin CeDe in your browser. Setup opens automatically. You can reopen it from the toolbar icon’s right-click menu.
+**No Python, manual ADB setup or administrator account required.** Download one installer below, extract it and run CeDe-Setup. Choose a CeDe archive instead of GitHub’s source code ZIP.
 
-Keep Python and Platform Tools in place. The installer records their locations. If you put Platform Tools in your download folder, keep that folder too.
+| Computer | Download | Run |
+| --- | --- | --- |
+| Linux x64 | [CeDe-Linux-x64.tar.gz](https://github.com/Haedeskerbex/CeDe/releases/download/v0.2.0/CeDe-Linux-x64.tar.gz) | Run `./CeDe-Setup` in a terminal in the extracted folder |
+| Windows x64 | [CeDe-Windows-x64.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.2.0/CeDe-Windows-x64.zip) | Double-click **CeDe-Setup.exe** |
+| Mac with Apple silicon | [CeDe-Mac-Apple-Silicon.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.2.0/CeDe-Mac-Apple-Silicon.zip) | Open **CeDe-Setup.command** |
+| Mac with Intel | [CeDe-Mac-Intel.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.2.0/CeDe-Mac-Intel.zip) | Open **CeDe-Setup.command** |
+
+The installer reuses ADB or offers to download [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) from Google after you review the SDK terms. It verifies the archive against a pinned SHA-256 checksum. It installs the helper for Brave, Chrome, Edge and Chromium in your user account. You can delete the download after installation.
+
+**Already using v0.1.0?** Run the installer, then click **Reload** on CeDe in your browser’s extensions page. Your saved TV and browser should stay selected if you used the original installation folder.
+
+**First installation**
+
+1. Open `brave://extensions`, `chrome://extensions` or `edge://extensions`.
+2. Enable **Developer mode**, click **Load unpacked** and select the installed folder printed by CeDe. Paste its path with Ctrl+L on Linux or Cmd+Shift+G on Mac.
+3. Pin CeDe. Setup opens automatically. Right-click the toolbar icon to reopen it later.
+
+Tested with Brave on Linux and a Sony BRAVIA running Android TV. Other desktop browsers, Windows, macOS and wireless pairing codes are experimental. The installers are unsigned. Your operating system may block them. Only run software you trust. TVs need network ADB and a browser that accepts web links. No companion app is required on the TV.
 
 ## 2. Connect your TV
 
@@ -44,8 +51,12 @@ CeDe uses activeTab, context menus, local storage and native messaging. It store
 
 **Forget TV** clears the saved destination. To revoke debugging access, forget the computer in the TV’s debugging settings or revoke debugging authorizations. Disable debugging when no longer needed.
 
-For updates, rerun the installer and reload CeDe on the extensions page. To uninstall, remove the browser extension and run `python3 install.py brave --remove` (Windows uses `py -3`). Substitute your browser name. Windows Brave and Chrome share the Chrome registration, so removing it can affect both. After removing all registrations, delete the installed CeDe folder at `~/.local/share/cede` or `%LOCALAPPDATA%\CeDe`.
+To uninstall, remove CeDe from your browsers and run the extracted installer with `--remove` (for example, `./CeDe-Setup --remove`). This unregisters the helper for all supported browsers. Delete the CeDe folder at `~/.local/share/cede` or `%LOCALAPPDATA%\CeDe` to remove the installed files. Leave any system ADB installation in place if other applications use it.
 
 ## Development
 
-The Manifest V3 extension in [extension](extension) calls [host.py](host.py) through native messaging. The installer derives the allowed extension ID from the manifest public key. Run `python3 -m unittest -v` without a TV. For hardware testing, check discovery, authorization, browser selection, a URL with a query and fragment, and a disconnected TV. Include the OS, browser and Android version in bug reports. Omit private addresses, pairing codes and sensitive URLs.
+Contributors need Go 1.23 or newer. Run `go test ./...`, `go vet ./...` and `go build -o CeDe-Setup .`. The optional `CEDE_TEST_DOWNLOAD=1 go test -run TestDownload` downloads Google Platform Tools into a temporary folder and checks a fresh install and reuse. Review the [SDK terms](https://developer.android.com/studio/terms) before running that integration test.
+
+The [Manifest V3 extension](extension) communicates with [the Go helper](host.go) via native messaging. The [installer](main.go) embeds the extension and registers its fixed ID. [Platform Tools hashes](tools.go) must be updated when changing the pinned revision. A version tag triggers the [release workflow](.github/workflows/release.yml).
+
+For hardware tests, check discovery, authorization, browser selection, a URL with a query and fragment, and a disconnected TV. Include OS, browser and Android versions in bug reports. Omit private addresses, pairing codes and sensitive URLs.
