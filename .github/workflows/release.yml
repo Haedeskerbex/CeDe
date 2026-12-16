@@ -52,6 +52,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: dist
@@ -62,4 +63,7 @@ jobs:
         run: |
           cd dist
           sha256sum CeDe-* > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "CeDe $GITHUB_REF_NAME" --notes "Download the CeDe archive for your computer below. Extract it and run CeDe-Setup. The installer includes the browser extension and handles ADB automatically. No Python required. Windows and macOS builds are experimental and unsigned. See the [installation guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README.md) for browser setup and updates." CeDe-* SHA256SUMS
+          notes="../docs/$GITHUB_REF_NAME.md"
+          args=(--generate-notes)
+          if [ -f "$notes" ]; then args=(--notes-file "$notes"); fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "CeDe $GITHUB_REF_NAME" "${args[@]}" CeDe-* SHA256SUMS

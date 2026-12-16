@@ -170,7 +170,7 @@ func main() {
 		return
 	}
 	input := bufio.NewReader(os.Stdin)
-	fmt.Println("CeDe 0.2.0  /  Send links to Android TV")
+	fmt.Println("CeDe 0.3.0  /  Send links to Android TV")
 	fmt.Println("Installing for Brave, Chrome, Edge and Chromium for this user.")
 	err = install(root, func() bool {
 		fmt.Println("CeDe needs Android Platform Tools from Google (about 10 MB).")
