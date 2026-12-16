@@ -2,22 +2,30 @@
 
 Open a webpage on Android TV with a click from your desktop. Pick a TV browser once, then use the toolbar button, right-click a link, or press **Alt + Shift + D**. The TV loads the address independently. You can close the tab on your computer.
 
-**[Download CeDe v0.2.0](https://github.com/Haedeskerbex/CeDe/releases/tag/v0.2.0)** · [Report a problem](https://github.com/Haedeskerbex/CeDe/issues) · [MIT license](LICENSE)
+**[Download CeDe v0.3.0](https://github.com/Haedeskerbex/CeDe/releases/tag/v0.3.0)** · [Report a problem](https://github.com/Haedeskerbex/CeDe/issues) · [MIT license](LICENSE)
 
-## 1. Install on your computer
+## Three steps to your first link
+
+| 1 · Connection | 2 · Browser | 3 · TV details |
+| --- | --- | --- |
+| [![Select a nearby TV or enter an address](docs/screenshots/connection.png)](docs/screenshots/connection.png) | [![Choose an installed TV browser](docs/screenshots/browser.png)](docs/screenshots/browser.png) | [![Check the connection and open a test page](docs/screenshots/details.png)](docs/screenshots/details.png) |
+
+Select a screenshot to enlarge it. Once you save a browser, CeDe opens directly to **TV details** and checks the connection.
+
+## Install on your computer
 
 **No Python, manual ADB setup or administrator account required.** Download one installer below, extract it and run CeDe-Setup. Choose a CeDe archive instead of GitHub’s source code ZIP.
 
 | Computer | Download | Run |
 | --- | --- | --- |
-| Linux x64 | [CeDe-Linux-x64.tar.gz](https://github.com/Haedeskerbex/CeDe/releases/download/v0.2.0/CeDe-Linux-x64.tar.gz) | Run `./CeDe-Setup` in a terminal in the extracted folder |
-| Windows x64 | [CeDe-Windows-x64.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.2.0/CeDe-Windows-x64.zip) | Double-click **CeDe-Setup.exe** |
-| Mac with Apple silicon | [CeDe-Mac-Apple-Silicon.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.2.0/CeDe-Mac-Apple-Silicon.zip) | Open **CeDe-Setup.command** |
-| Mac with Intel | [CeDe-Mac-Intel.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.2.0/CeDe-Mac-Intel.zip) | Open **CeDe-Setup.command** |
+| Linux x64 | [CeDe-Linux-x64.tar.gz](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.0/CeDe-Linux-x64.tar.gz) | Run `./CeDe-Setup` in a terminal in the extracted folder |
+| Windows x64 | [CeDe-Windows-x64.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.0/CeDe-Windows-x64.zip) | Double-click **CeDe-Setup.exe** |
+| Mac with Apple silicon | [CeDe-Mac-Apple-Silicon.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.0/CeDe-Mac-Apple-Silicon.zip) | Open **CeDe-Setup.command** |
+| Mac with Intel | [CeDe-Mac-Intel.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.0/CeDe-Mac-Intel.zip) | Open **CeDe-Setup.command** |
 
 The installer reuses ADB or offers to download [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) from Google after you review the SDK terms. It verifies the archive against a pinned SHA-256 checksum. It installs the helper for Brave, Chrome, Edge and Chromium in your user account. You can delete the download after installation.
 
-**Already using v0.1.0?** Run the installer, then click **Reload** on CeDe in your browser’s extensions page. Your saved TV and browser should stay selected if you used the original installation folder.
+**Upgrading from v0.1 or v0.2?** Run the installer, then click **Reload** on CeDe in your browser’s extensions page. Your saved TV and browser should stay selected if you used the original installation folder.
 
 **First installation**
 
@@ -27,9 +35,7 @@ The installer reuses ADB or offers to download [Android Platform Tools](https://
 
 Tested with Brave on Linux and a Sony BRAVIA running Android TV. Other desktop browsers, Windows, macOS and wireless pairing codes are experimental. The installers are unsigned. Your operating system may block them. Only run software you trust. TVs need network ADB and a browser that accepts web links. No companion app is required on the TV.
 
-## 2. Connect your TV
-
-These steps describe the current main branch. In the v0.2.0 download, the same controls appear on one page. Use **Connect and find browsers** and **Save destination** there.
+## 1. Connect your TV
 
 Use a trusted home network. [Android debugging](https://developer.android.com/tools/adb) gives an authorized computer broad control of the TV. Approve only your computer, avoid public Wi-Fi and never forward debugging ports through the router.
 
@@ -37,8 +43,14 @@ Use a trusted home network. [Android debugging](https://developer.android.com/to
 2. If the TV offers **Pair device with pairing code**, open it. Expand **Pair with a six-digit code** in CeDe and enter the pairing IP, port and six digits. After pairing, return to the main Wireless debugging screen for the **connection port**, which can differ from the pairing port. Classic network ADB usually uses port 5555 and a confirmation on the TV instead.
 3. On **Connection**, wait for nearby devices or select **Search again**. CeDe lists connected devices and local ADB advertisements. Confirm the address on your TV before selecting it. If nothing appears, retry after a few seconds or enter the IPv4 address under **Settings → Network**. For a custom port, enter an address like `192.168.1.20:37219`.
 4. Select **Connect**. Approve your computer on the TV and retry if necessary.
-5. On **Browser**, confirm the model and address, select a trusted browser and click **Save browser**.
-6. **TV details** shows the connection status, address, port and selected browser. Updated helpers also report the manufacturer and Android version. Select **Open example.org** to test sending a page. Use **Change browser** to select a different app or **Connect another TV** to replace the destination. Your saved TV stays selected until you save a replacement.
+
+## 2. Choose a browser
+
+Confirm the model and address, select a trusted browser and click **Save browser**.
+
+## 3. Check TV details
+
+Review the connection status, TV model, manufacturer, Android version, address, port and selected browser. Select **Open example.org** to test sending a page. Use **Change browser** to select a different app or **Connect another TV** to replace the destination. Your saved TV stays selected until you save a replacement.
 
 ## Using CeDe
 
