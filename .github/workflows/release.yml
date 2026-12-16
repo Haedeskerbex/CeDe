@@ -1,0 +1,65 @@
+name: CeDe installers
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - {os: linux, arch: amd64, name: Linux-x64}
+          - {os: windows, arch: amd64, name: Windows-x64}
+          - {os: darwin, arch: arm64, name: Mac-Apple-Silicon}
+          - {os: darwin, arch: amd64, name: Mac-Intel}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - run: go test ./... && go vet ./...
+      - name: Build installer with embedded extension
+        env:
+          GOOS: ${{ matrix.os }}
+          GOARCH: ${{ matrix.arch }}
+          CGO_ENABLED: '0'
+          PLATFORM: ${{ matrix.name }}
+        run: |
+          mkdir dist
+          case "$GOOS" in
+            windows) file=CeDe-Setup.exe ;;
+            darwin) file=CeDe-Setup.command ;;
+            linux) file=CeDe-Setup ;;
+          esac
+          go build -trimpath -ldflags="-s -w" -o "$file" .
+          if [ "$GOOS" = linux ]; then
+            tar -czf "dist/CeDe-$PLATFORM.tar.gz" "$file" LICENSE
+          else
+            zip "dist/CeDe-$PLATFORM.zip" "$file" LICENSE
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: dist/*
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum CeDe-* > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "CeDe $GITHUB_REF_NAME" --notes "Download the CeDe archive for your computer below. Extract it and run CeDe-Setup. The installer includes the browser extension and handles ADB automatically. No Python required. Windows and macOS builds are experimental and unsigned. See the [installation guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README.md) for browser setup and updates." CeDe-* SHA256SUMS
