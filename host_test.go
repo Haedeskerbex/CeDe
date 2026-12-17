@@ -115,3 +115,23 @@ func TestMouse(t *testing.T) {
 		t.Fatal("mouse allowed on wrong device")
 	}
 }
+
+func TestKeyboard(t *testing.T) {
+	for _, r := range []request{{Op: "keys", Modifiers: 256}, {Op: "keys", Keys: []int{41}}, {Op: "keys", Keys: []int{102}}, {Op: "keys", Keys: []int{4, 5, 6, 7, 8, 9, 10}}} {
+		if _, err := keyboardReport(r); err == nil {
+			t.Fatal("invalid state accepted")
+		}
+	}
+	for _, c := range []struct {
+		r    request
+		want string
+	}{
+		{request{Op: "keys", Modifiers: 2, Keys: []int{4, 80}}, "[2,0,4,80,0,0,0,0]"},
+		{request{Op: "keys"}, "[0,0,0,0,0,0,0,0]"},
+	} {
+		report, err := keyboardReport(c.r)
+		if err != nil || !strings.Contains(report, c.want) {
+			t.Fatal(report, err)
+		}
+	}
+}

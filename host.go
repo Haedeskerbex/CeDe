@@ -20,7 +20,9 @@ import (
 
 type request struct {
 	Op, TV, Code, Fingerprint, App, URL string
-	X, Y, Wheel, Buttons                int
+	X, Y, Wheel, Buttons, Modifiers     int
+	Keys                                []int
+	Keyboard                            bool
 }
 type result map[string]any
 type runner func(input string, args ...string) string
