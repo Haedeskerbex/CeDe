@@ -156,7 +156,7 @@ func main() {
 			os.Exit(1)
 		}
 		path, err := os.ReadFile(filepath.Join(root, "adb.txt"))
-		if err != nil || serve(os.Stdin, os.Stdout, adbRunner(strings.TrimSpace(string(path)))) != nil {
+		if err != nil || nativeSession(os.Stdin, os.Stdout, strings.TrimSpace(string(path))) != nil {
 			os.Exit(1)
 		}
 		return

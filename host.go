@@ -18,7 +18,10 @@ import (
 	"time"
 )
 
-type request struct{ Op, TV, Code, Fingerprint, App, URL string }
+type request struct {
+	Op, TV, Code, Fingerprint, App, URL string
+	X, Y, Wheel, Buttons                int
+}
 type result map[string]any
 type runner func(input string, args ...string) string
 
@@ -115,7 +118,7 @@ func handle(r request, run runner) result {
 		if !validURL(r.URL) {
 			return failure("Choose an HTTP or HTTPS link without embedded credentials (32 KB max).")
 		}
-	case "inspect":
+	case "inspect", "mouse":
 	default:
 		return failure("Unknown request.")
 	}
@@ -147,6 +150,9 @@ func handle(r request, run runner) result {
 	if fp != r.Fingerprint {
 		return failure("Device changed. Reconnect in CeDe settings.")
 	}
+	if r.Op == "mouse" {
+		return result{"authorized": true}
+	}
 	mime, ok := browsers(shell)[r.App]
 	if !ok {
 		return failure("Select an available browser in settings.")
@@ -163,7 +169,7 @@ func handle(r request, run runner) result {
 	return result{"sent": true}
 }
 
-func serve(in io.Reader, out io.Writer, run runner) error {
+func readMessage(in io.Reader, r *request) error {
 	var size uint32
 	if err := binary.Read(in, binary.NativeEndian, &size); err != nil {
 		return err
@@ -175,11 +181,17 @@ func serve(in io.Reader, out io.Writer, run runner) error {
 	if _, err := io.ReadFull(in, data); err != nil {
 		return err
 	}
+	return json.Unmarshal(data, r)
+}
+func serve(in io.Reader, out io.Writer, run runner) error {
 	var r request
-	if err := json.Unmarshal(data, &r); err != nil {
+	if err := readMessage(in, &r); err != nil {
 		return err
 	}
-	reply, err := json.Marshal(handle(r, run))
+	return writeMessage(out, handle(r, run))
+}
+func writeMessage(out io.Writer, res result) error {
+	reply, err := json.Marshal(res)
 	if err != nil {
 		return err
 	}

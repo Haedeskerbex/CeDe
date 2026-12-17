@@ -94,3 +94,24 @@ func TestWire(t *testing.T) {
 		t.Fatal(out.String())
 	}
 }
+
+func TestMouse(t *testing.T) {
+	report, err := mouseReport(request{Op: "move", Buttons: 1, X: -1, Y: 2, Wheel: -2})
+	if err != nil || !strings.Contains(report, "[1,255,2,254]") {
+		t.Fatal(report, err)
+	}
+	for _, r := range []request{{Op: "send"}, {Op: "move", Buttons: 8}, {Op: "move", X: 128}, {Op: "move", Wheel: -128}} {
+		if _, err := mouseReport(r); err == nil {
+			t.Fatal(r)
+		}
+	}
+	res := handle(request{Op: "mouse", TV: "10.1.1.2", Fingerprint: "wrong"}, func(_ string, args ...string) string {
+		if args[len(args)-1] == "get-state" {
+			return "device"
+		}
+		return "abc123"
+	})
+	if res["error"] == nil {
+		t.Fatal("mouse allowed on wrong device")
+	}
+}
