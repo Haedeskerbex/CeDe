@@ -15,12 +15,13 @@
     <button id="pad" disabled>
       <svg width="52" height="56" viewBox="0 0 52 56" aria-hidden="true"><path d="M8 5L44 29L28 31L37 48L29 52L20 34L8 45Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/></svg>
       <strong id="action">Click to control the TV</strong>
-      <span>Press Esc to release your pointer</span>
+      <span>Esc releases your pointer and keyboard</span>
     </button>
     <div role="status" id="notice"></div>
     <label>Pointer speed <input id="speed" type="range" min="25" max="200" step="5" value="100"><output id="value">100%</output></label>
-    <p class="tips">Slide one finger to move. Click or tap to select, hold to drag, and use two fingers to scroll. Control stops when you leave this tab.</p>
+    <p class="tips">While locked, your keyboard types on the TV. Slide one finger to move. Click or tap to select, hold to drag, and use two fingers to scroll. Control stops when you leave this tab.</p>
   </main>
+  <script src="keyboard.js"></script>
   <script src="touchpad.js"></script>
 </body>
 </html>
