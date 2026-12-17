@@ -87,7 +87,7 @@ func TestWire(t *testing.T) {
 	body := `{"op":"discover"}`
 	binary.Write(&in, binary.NativeEndian, uint32(len(body)))
 	in.WriteString(body)
-	if err := serve(&in, &out, func(string, ...string) string { return "" }); err != nil {
+	if err := nativeSession(&in, &out, "/missing/adb"); err != nil {
 		t.Fatal(err)
 	}
 	if int(binary.NativeEndian.Uint32(out.Bytes())) != out.Len()-4 || out.String()[4:] != `{"devices":[]}` {

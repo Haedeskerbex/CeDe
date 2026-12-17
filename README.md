@@ -61,6 +61,17 @@ Click CeDe on an HTTP or HTTPS page or right-click a link and choose **CeDe · S
 - **Helper unavailable?** Run the installer again for the correct browser. Use the standard desktop browser package. Sandboxed builds may block native messaging.
 - **Page asks for login?** Sign in on the TV. Desktop cookies, playback position and form state stay on the computer. Internal browser pages, local files, credentials embedded in the authority and URLs over 32 KB are unsupported.
 
+## TV touchpad (main branch)
+
+Build and run the current installer, then reload the extension. The v0.3.0 release predates touchpad support.
+
+1. Save a TV, then press **Alt + Shift + M**, right-click the CeDe icon and choose **Open TV touchpad**, or select **TV touchpad** in TV details.
+2. Set the speed and click the touchpad area. Wait for **Controlling** before moving your finger. The computer pointer disappears while the TV has control.
+3. Move one finger to steer, click to select, hold and move to drag, or scroll vertically with two fingers. Tap-to-click follows your computer’s settings.
+4. Press **Esc** or leave the tab to release control. Click the pad again to reconnect.
+
+This controls the active TV application, including menus outside the browser. The TV needs Android’s built-in HID tool and virtual mouse support. Some TV apps only accept remote buttons. During capture CeDe sends relative motion, mouse buttons and vertical scroll events over your authorized ADB connection. The speed setting stays in local browser storage.
+
 ## Privacy and removal
 
 CeDe uses activeTab, context menus, local storage and native messaging. It stores one destination locally, including the address, model, browser package and a hash of the Android ID to detect address reuse. It sends the full selected URL, including query parameters and fragments, through local ADB. Avoid sensitive links. URLs may appear in system process information, logs or TV history. CeDe has no analytics or cloud relay.

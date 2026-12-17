@@ -1,0 +1,25 @@
+body { display: block }
+main { width: min(90%, 640px); margin: 5vh auto }
+header { width: auto }
+h1 { margin: 5vh 0 6px }
+#tv { margin-bottom: 22px }
+#pad {
+  width: 100%;
+  min-height: clamp(220px, 38vh, 420px);
+  background: #edf2ee;
+  color: var(--green);
+  border: 1px solid #a4b8b1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  font-weight: 400;
+  user-select: none;
+}
+#pad:hover { border-color: var(--green) }
+#pad.active { color: white; background: var(--green); cursor: none }
+strong { font-size: 21px; margin-top: 14px }
+label { display: flex; align-items: center; gap: 16px; margin: 24px 0; font-size: 15px }
+input[type=range] { flex: 1; min-width: 50px; accent-color: var(--green); padding: 0 }
+output { min-width: 5ch; text-align: right }
+.tips { font-size: 15px }

@@ -2,6 +2,7 @@ const title = 'CeDe · Send to TV';
 chrome.runtime.onInstalled.addListener(({reason}) => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({id:'send', title, contexts:['link','page']});
+    chrome.contextMenus.create({id:'touchpad', title:'Open TV touchpad', contexts:['action']});
     chrome.contextMenus.create({id:'setup', title:'Choose TV or browser', contexts:['action']});
   });
   if (reason === 'install') chrome.runtime.openOptionsPage();
@@ -31,5 +32,13 @@ async function send(url, tabId) {
 chrome.action.onClicked.addListener(tab=>send(tab.url,tab.id));
 chrome.contextMenus.onClicked.addListener((info,tab)=>{
   if (info.menuItemId === 'setup') chrome.runtime.openOptionsPage();
+  else if (info.menuItemId === 'touchpad') openTouchpad();
   else send(info.linkUrl || info.pageUrl,tab.id);
+});
+
+function openTouchpad() {
+  chrome.tabs.create({url: chrome.runtime.getURL('touchpad.html')});
+}
+chrome.commands.onCommand.addListener(command => {
+  if (command === 'touchpad') openTouchpad();
 });

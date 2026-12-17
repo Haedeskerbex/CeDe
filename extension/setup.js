@@ -197,3 +197,4 @@ chrome.storage.local.get('target').then(({target}) => {
   details();
   check();
 });
+$('touchpad').onclick = () => chrome.tabs.create({url: chrome.runtime.getURL('touchpad.html')});

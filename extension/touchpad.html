@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CeDe · TV touchpad</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="touchpad.css">
+</head>
+<body>
+  <main>
+    <div class="line"><header><img src="tv.png" width="36" alt="">CeDe</header><button class="link" id="settings">TV settings</button></div>
+    <h1>TV touchpad</h1>
+    <p id="tv">Checking saved TV…</p>
+    <button id="pad" disabled>
+      <svg width="52" height="56" viewBox="0 0 52 56" aria-hidden="true"><path d="M8 5L44 29L28 31L37 48L29 52L20 34L8 45Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/></svg>
+      <strong id="action">Click to control the TV</strong>
+      <span>Press Esc to release your pointer</span>
+    </button>
+    <div role="status" id="notice"></div>
+    <label>Pointer speed <input id="speed" type="range" min="25" max="200" step="5" value="100"><output id="value">100%</output></label>
+    <p class="tips">Slide one finger to move. Click or tap to select, hold to drag, and use two fingers to scroll. Control stops when you leave this tab.</p>
+  </main>
+  <script src="touchpad.js"></script>
+</body>
+</html>

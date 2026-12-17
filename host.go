@@ -183,13 +183,6 @@ func readMessage(in io.Reader, r *request) error {
 	}
 	return json.Unmarshal(data, r)
 }
-func serve(in io.Reader, out io.Writer, run runner) error {
-	var r request
-	if err := readMessage(in, &r); err != nil {
-		return err
-	}
-	return writeMessage(out, handle(r, run))
-}
 func writeMessage(out io.Writer, res result) error {
 	reply, err := json.Marshal(res)
 	if err != nil {
