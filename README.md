@@ -2,7 +2,9 @@
 
 Open a webpage on Android TV with a click from your desktop. Pick a TV browser once, then use the toolbar button, right-click a link, or press **Alt + Shift + D**. The TV loads the address independently. You can close the tab on your computer.
 
-**[Download CeDe v0.3.0](https://github.com/Haedeskerbex/CeDe/releases/tag/v0.3.0)** · [Report a problem](https://github.com/Haedeskerbex/CeDe/issues) · [MIT license](LICENSE)
+**New in v0.3.1** · [Use your laptop as a TV touchpad and keyboard](#tv-touchpad-and-keyboard). Press **Alt + Shift + M** to open the controls and **Esc** to release them.
+
+**[Download CeDe v0.3.1](https://github.com/Haedeskerbex/CeDe/releases/tag/v0.3.1)** · [Report a problem](https://github.com/Haedeskerbex/CeDe/issues) · [MIT license](LICENSE)
 
 ## Three steps to your first link
 
@@ -18,14 +20,14 @@ Select a screenshot to enlarge it. Once you save a browser, CeDe opens directly 
 
 | Computer | Download | Run |
 | --- | --- | --- |
-| Linux x64 | [CeDe-Linux-x64.tar.gz](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.0/CeDe-Linux-x64.tar.gz) | Run `./CeDe-Setup` in a terminal in the extracted folder |
-| Windows x64 | [CeDe-Windows-x64.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.0/CeDe-Windows-x64.zip) | Double-click **CeDe-Setup.exe** |
-| Mac with Apple silicon | [CeDe-Mac-Apple-Silicon.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.0/CeDe-Mac-Apple-Silicon.zip) | Open **CeDe-Setup.command** |
-| Mac with Intel | [CeDe-Mac-Intel.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.0/CeDe-Mac-Intel.zip) | Open **CeDe-Setup.command** |
+| Linux x64 | [CeDe-Linux-x64.tar.gz](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.1/CeDe-Linux-x64.tar.gz) | Run `./CeDe-Setup` in a terminal in the extracted folder |
+| Windows x64 | [CeDe-Windows-x64.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.1/CeDe-Windows-x64.zip) | Double-click **CeDe-Setup.exe** |
+| Mac with Apple silicon | [CeDe-Mac-Apple-Silicon.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.1/CeDe-Mac-Apple-Silicon.zip) | Open **CeDe-Setup.command** |
+| Mac with Intel | [CeDe-Mac-Intel.zip](https://github.com/Haedeskerbex/CeDe/releases/download/v0.3.1/CeDe-Mac-Intel.zip) | Open **CeDe-Setup.command** |
 
 The installer reuses ADB or offers to download [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) from Google after you review the SDK terms. It verifies the archive against a pinned SHA-256 checksum. It installs the helper for Brave, Chrome, Edge and Chromium in your user account. You can delete the download after installation.
 
-**Upgrading from v0.1 or v0.2?** Run the installer, then click **Reload** on CeDe in your browser’s extensions page. Your saved TV and browser should stay selected if you used the original installation folder.
+**Upgrading to v0.3.1?** Run the **new installer** to update the desktop helper, then click **Reload** on CeDe in your browser’s extensions page. Your saved TV and browser should stay selected if you used the original installation folder.
 
 **First installation**
 
@@ -61,15 +63,26 @@ Click CeDe on an HTTP or HTTPS page or right-click a link and choose **CeDe · S
 - **Helper unavailable?** Run the installer again for the correct browser. Use the standard desktop browser package. Sandboxed builds may block native messaging.
 - **Page asks for login?** Sign in on the TV. Desktop cookies, playback position and form state stay on the computer. Internal browser pages, local files, credentials embedded in the authority and URLs over 32 KB are unsupported.
 
-## TV touchpad and keyboard (main branch)
+## TV touchpad and keyboard
 
-Build and run the current installer, then reload the extension. The v0.3.0 release predates touchpad support.
+Save a TV first. Press **Alt + Shift + M**, right-click the CeDe toolbar icon and choose **Open TV touchpad**, or select **TV touchpad** in TV details.
 
-1. Save a TV, then press **Alt + Shift + M**, right-click the CeDe icon and choose **Open TV touchpad**, or select **TV touchpad** in TV details.
-2. Set the speed and click the touchpad area. Wait for **Controlling** before moving your finger. The computer pointer disappears while the TV has control.
-3. Move one finger to steer, click to select, hold and move to drag, or scroll vertically with two fingers. Tap-to-click follows your computer’s settings.
-4. While **Keyboard and pointer connected** is visible, type into a focused TV text field or use the arrow keys and Enter. Key mapping uses Android’s virtual keyboard, so some layouts may differ from your computer. Super (Windows or Command), Alt+Tab, Ctrl+Tab and desktop tab-switching shortcuts stay local. Modifier keys are sent only with another key. Escape is reserved for leaving control mode.
-5. Press **Esc** or leave the tab to release both devices. Click the pad again to reconnect.
+| Before connecting | Pointer and keyboard active |
+| --- | --- |
+| [![Touchpad with pointer speed slider](docs/screenshots/touchpad.png)](docs/screenshots/touchpad.png) | [![Active TV control with keyboard connected](docs/screenshots/keyboard.png)](docs/screenshots/keyboard.png) |
+
+Set the pointer speed, click the touchpad area and wait for **Controlling**. Your desktop pointer disappears while the TV has control. Screenshots show a sample TV and network address.
+
+| To do this | Use |
+| --- | --- |
+| Move the cursor | Slide one finger or move your mouse |
+| Select or drag | Click or tap to select, or hold the button while moving |
+| Scroll vertically | Two fingers or the mouse wheel |
+| Type on the TV | Focus a TV text field and type when **Keyboard and pointer connected** appears |
+| Navigate | Arrow keys, Enter and Backspace |
+| Release control | Press **Esc** or switch tabs. Click the pad again to reconnect |
+
+Tap-to-click follows your computer’s settings. Android’s virtual keyboard layout can differ from your computer’s. Super (Windows or Command), Alt+Tab and Ctrl+Tab stay on your computer. CeDe sends modifiers only alongside other keys.
 
 This controls the active TV application, including menus outside the browser. The TV needs Android’s built-in HID tool and virtual mouse support. Some TV apps only accept remote buttons. During capture CeDe sends relative motion, mouse buttons, vertical scroll and physical key presses and releases over your authorized ADB connection. CeDe does not record typed text. Check which TV app has focus before typing, and avoid sensitive input over classic unencrypted network ADB. The speed setting stays in local browser storage.
 
