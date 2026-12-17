@@ -1,4 +1,4 @@
-// Physical USB HID usages. Android applies its configured keyboard layout.
+// USB usages are translated to Android virtual key events by the TV bridge.
 const usages = new Map();
 function addKeys(start, codes) {
   codes.split(' ').forEach((code, i) => usages.set(code, start + i));

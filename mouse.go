@@ -12,23 +12,6 @@ import (
 // signed X/Y movement and a vertical wheel. Closing stdin detaches it.
 const mouseDescriptor = `{"id":1,"command":"register","name":"CeDe Mouse","bus":"usb","vid":4617,"pid":101,"descriptor":[5,1,9,2,161,1,9,1,161,0,5,9,25,1,41,3,21,0,37,1,149,3,117,1,129,2,149,1,117,5,129,3,5,1,9,48,9,49,9,56,21,129,37,127,117,8,149,3,129,6,192,192]}`
 
-// Standard boot keyboard: modifier mask, reserved byte and six key usages.
-const keyboardDescriptor = `{"id":2,"command":"register","name":"CeDe Keyboard","bus":"usb","vid":4617,"pid":102,"descriptor":[5,1,9,6,161,1,5,7,25,224,41,231,21,0,37,1,117,1,149,8,129,2,149,1,117,8,129,1,149,6,117,8,21,0,37,101,5,7,25,0,41,101,129,0,192]}`
-
-func keyboardReport(r request) (string, error) {
-	if r.Op != "keys" || r.Modifiers < 0 || r.Modifiers > 255 || len(r.Keys) > 6 {
-		return "", fmt.Errorf("invalid keyboard state")
-	}
-	var keys [6]int
-	for i, k := range r.Keys {
-		if k < 4 || k > 101 || k == 41 {
-			return "", fmt.Errorf("invalid key usage")
-		}
-		keys[i] = k
-	}
-	return fmt.Sprintf(`{"id":2,"command":"report","report":[%d,0,%d,%d,%d,%d,%d,%d]}`+"\n", r.Modifiers, keys[0], keys[1], keys[2], keys[3], keys[4], keys[5]), nil
-}
-
 func mouseReport(r request) (string, error) {
 	if r.Op != "move" || r.Buttons < 0 || r.Buttons > 7 {
 		return "", fmt.Errorf("invalid mouse event")
@@ -74,30 +57,33 @@ func nativeSession(in io.Reader, out io.Writer, path string) error {
 	if _, err = fmt.Fprintln(pipe, mouseDescriptor); err != nil {
 		return err
 	}
+	var keys *keySession
+	var keyDone <-chan struct{}
 	if first.Keyboard {
-		if _, err = fmt.Fprintln(pipe, keyboardDescriptor); err != nil {
-			return err
+		keys = startKeys(path, tv)
+		if keys != nil {
+			defer keys.close()
+			keyDone = keys.done
 		}
 	}
 	unsupported := failure("Could not start the TV mouse. Check the connection and Android HID support.")
-	ready, keyboard := false, false
+	ready := false
 	for i := 0; i < 6; i++ {
 		select {
 		case <-done:
 			return writeMessage(out, unsupported)
-		case <-time.After(300 * time.Millisecond):
+		case <-time.After(150 * time.Millisecond):
 		}
 		devices := run("", "-s", tv, "shell", "dumpsys input | grep -F 'CeDe '")
 		ready = strings.Contains(devices, "CeDe Mouse")
-		keyboard = first.Keyboard && strings.Contains(devices, "CeDe Keyboard")
-		if ready && (!first.Keyboard || keyboard || i >= 2) {
+		if ready {
 			break
 		}
 	}
 	if !ready {
 		return writeMessage(out, unsupported)
 	}
-	if err = writeMessage(out, result{"ready": true, "keyboard": keyboard}); err != nil {
+	if err = writeMessage(out, result{"ready": true, "keyboard": keys != nil}); err != nil {
 		return err
 	}
 	// Only bounded mouse and keyboard reports can enter this stream. No arbitrary commands.
@@ -122,12 +108,16 @@ func nativeSession(in io.Reader, out io.Writer, path string) error {
 		select {
 		case <-done:
 			return writeMessage(out, failure("TV mouse disconnected."))
+		case <-keyDone:
+			return writeMessage(out, failure("TV keyboard disconnected. Click to reconnect."))
 		case r, ok := <-events:
 			if !ok {
 				return nil
 			}
 			var report string
-			if keyboard && r.Op == "keys" {
+			destination := pipe
+			if keys != nil && r.Op == "keys" {
+				destination = keys.pipe
 				report, err = keyboardReport(r)
 			} else {
 				report, err = mouseReport(r)
@@ -135,7 +125,7 @@ func nativeSession(in io.Reader, out io.Writer, path string) error {
 			if err != nil {
 				return err
 			}
-			if _, err = io.WriteString(pipe, report); err != nil {
+			if _, err = io.WriteString(destination, report); err != nil {
 				return err
 			}
 		}

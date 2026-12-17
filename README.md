@@ -68,10 +68,12 @@ Build and run the current installer, then reload the extension. The v0.3.0 relea
 1. Save a TV, then press **Alt + Shift + M**, right-click the CeDe icon and choose **Open TV touchpad**, or select **TV touchpad** in TV details.
 2. Set the speed and click the touchpad area. Wait for **Controlling** before moving your finger. The computer pointer disappears while the TV has control.
 3. Move one finger to steer, click to select, hold and move to drag, or scroll vertically with two fingers. Tap-to-click follows your computer’s settings.
-4. While **Keyboard and pointer connected** is visible, type into a focused TV text field or use the arrow keys and Enter. Physical keys follow the TV’s keyboard layout. Browser and OS shortcuts may stay local. Escape is reserved for leaving control mode.
+4. While **Keyboard and pointer connected** is visible, type into a focused TV text field or use the arrow keys and Enter. Key mapping uses Android’s virtual keyboard, so some layouts may differ from your computer. Browser and OS shortcuts may stay local. Escape is reserved for leaving control mode.
 5. Press **Esc** or leave the tab to release both devices. Click the pad again to reconnect.
 
 This controls the active TV application, including menus outside the browser. The TV needs Android’s built-in HID tool and virtual mouse support. Some TV apps only accept remote buttons. During capture CeDe sends relative motion, mouse buttons, vertical scroll and physical key presses and releases over your authorized ADB connection. CeDe does not record typed text. Check which TV app has focus before typing, and avoid sensitive input over classic unencrypted network ADB. The speed setting stays in local browser storage.
+
+To avoid restarting TV apps on keyboard attachment, CeDe delivers key events through Android’s existing input system. It runs a temporary [keyboard bridge](android/CeDeKeys.java) under the authorized ADB session and removes the temporary file on normal exit. No APK is installed. If the TV cannot start the bridge, CeDe offers pointer-only control. To rebuild the embedded DEX from source, run `sh android/build.sh` with JDK 17, Android SDK platform 34 and Build Tools 34.0.0.
 
 ## Privacy and removal
 
