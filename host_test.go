@@ -135,3 +135,15 @@ func TestKeyboard(t *testing.T) {
 		}
 	}
 }
+
+func TestLocalModifiers(t *testing.T) {
+	for _, tc := range []struct {
+		keys []int
+		want byte
+	}{{nil, 0}, {[]int{4}, 2}} {
+		report, err := keyboardReport(request{Op: "keys", Keys: tc.keys, Modifiers: 0x8a})
+		if err != nil || report[0] != tc.want {
+			t.Fatal("unexpected modifier", err)
+		}
+	}
+}

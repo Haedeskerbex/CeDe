@@ -19,7 +19,10 @@ func keyboardReport(r request) (string, error) {
 		return "", fmt.Errorf("invalid keyboard state")
 	}
 	var state [8]byte
-	state[0] = byte(r.Modifiers)
+	// Older extension builds may still send standalone modifiers or Meta.
+	if len(r.Keys) > 0 {
+		state[0] = byte(r.Modifiers) &^ 0x88
+	}
 	for i, k := range r.Keys {
 		if k < 4 || k > 101 || k == 41 {
 			return "", fmt.Errorf("invalid key usage")
